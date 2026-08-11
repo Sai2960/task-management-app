@@ -1,11 +1,20 @@
 # TaskBoard — Task Management System
 
-A full-stack task management app built for the Full Stack Developer (Fresher) assessment.
+A full-stack task management app built for the Full Stack Developer (Fresher) technical assessment.
 
 - **Frontend:** Next.js 14 (App Router) + TypeScript + Tailwind CSS
 - **Backend:** NestJS + TypeScript
 - **Database:** SQLite (via TypeORM) — zero setup, file-based, easy to swap for Postgres/Mongo later
 - **Auth:** Guest login (no signup) issuing a JWT that scopes each guest's own tasks
+
+## 🔗 Live URLs
+
+- **Frontend (Vercel):** https://task-management-app-git-main-sals-projects-daab7a9a.vercel.app
+- **Backend API (Render):** https://task-management-app-rftc.onrender.com/api
+
+> **Note:** the backend is on Render's free tier and will spin down after inactivity — the
+> first request after idle time can take up to ~50 seconds to respond while it wakes up.
+> Please allow for this delay before assuming the API is down.
 
 ## ⚠️ Design fidelity notes / documented deviations
 
@@ -108,8 +117,9 @@ Runs on `http://localhost:3000`. Open it, click **Continue as Guest**, and you'r
   Emerald, Black), both persisted in `localStorage` and re-applied on refresh
   (`lib/theme-context.tsx`). Accent color drives buttons, active nav state, and avatars via a
   single CSS variable (`--accent`), so switching colors needs no per-component changes.
-- **Profile/Settings page** — name/title fields, theme + color mode pickers (duplicated from
-  the sidebar menu for direct access), and a "Leave Workspace" (logout) action.
+- **Profile/Settings page** — name/title fields (persisted to `localStorage`), theme + color
+  mode pickers (duplicated from the sidebar menu for direct access), and a "Leave Workspace"
+  (logout) action.
 - **Responsive layout** — sidebar and board/list views adapt from mobile to desktop.
 - **Reusable components** — `Sidebar`, `TaskCard`, `TaskColumn`, `TaskListView`, `TaskModal`,
   `PriorityBadge`, `LabelChip` are all presentation-focused, prop-driven components.
@@ -128,13 +138,13 @@ Runs on `http://localhost:3000`. Open it, click **Continue as Guest**, and you'r
 
 ## Deployment
 
-- **Frontend:** deploy `frontend/` to Vercel. Set `NEXT_PUBLIC_API_URL` to your deployed
-  backend's URL (e.g. `https://your-api.onrender.com/api`).
-- **Backend:** deploy `backend/` to Render/Railway/Fly.io. Set `JWT_SECRET` and `FRONTEND_URL`
-  (for CORS) as environment variables. SQLite works but on most PaaS the filesystem is
-  ephemeral — for a persistent deployment, switch to a managed Postgres and update
-  `TypeOrmModule.forRoot` accordingly (swap `type: 'sqlite'` → `type: 'postgres'` with a
-  connection string).
+- **Frontend:** deployed to Vercel. `NEXT_PUBLIC_API_URL` is set to the Render backend URL
+  above.
+- **Backend:** deployed to Render (free tier). `JWT_SECRET` and `FRONTEND_URL` (for CORS) are
+  set as environment variables. SQLite works for this deployment, but Render's free tier
+  filesystem is ephemeral — for a persistent production deployment, switch to a managed
+  Postgres and update `TypeOrmModule.forRoot` accordingly (swap `type: 'sqlite'` →
+  `type: 'postgres'` with a connection string).
 
 ## What I'd do with more time
 
@@ -142,3 +152,4 @@ Runs on `http://localhost:3000`. Open it, click **Continue as Guest**, and you'r
 - Add drag animations and a toast/notification system for save/delete feedback.
 - Add pagination or virtualization if task lists grow large.
 - Add unit tests for `TasksService` and an e2e test for the guest-login → create-task flow.
+- Move off Render's free tier (or add a keep-alive ping) to remove the cold-start delay.
