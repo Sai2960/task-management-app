@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 250 250 252;
+  --surface: 255 255 255;
+  --sidebar: 249 250 251;
+  --text: 17 24 39;
+  --muted: 107 114 128;
+  --border: 229 231 235;
+  --accent: 79 70 229; /* default: blue */
+  --accent-fg: 255 255 255;
+}
+
+.dark {
+  --bg: 15 17 23;
+  --surface: 24 27 35;
+  --sidebar: 19 21 28;
+  --text: 243 244 246;
+  --muted: 156 163 175;
+  --border: 45 49 60;
+}
+
+/* Accent colors — applied via [data-accent] on <html>, independent of light/dark */
+[data-accent='amber'] { --accent: 217 119 6; }
+[data-accent='blue'] { --accent: 79 70 229; }
+[data-accent='pink'] { --accent: 219 39 119; }
+[data-accent='rose'] { --accent: 190 18 60; }
+[data-accent='emerald'] { --accent: 5 150 105; }
+[data-accent='black'] { --accent: 17 24 39; }
+.dark[data-accent='black'] { --accent: 229 231 235; --accent-fg: 17 24 39; }
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--text));
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
