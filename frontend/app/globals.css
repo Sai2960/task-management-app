@@ -1,6 +1,7 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 :root {
   --bg: 255 255 255;
   --surface: 255 255 255;
@@ -10,15 +11,17 @@
   --border: 229 231 235;
   --accent: 79 70 229; /* default: blue */
   --accent-fg: 255 255 255;
+  color-scheme: light;
 }
 
 .dark {
   --bg: 0 0 0;
-  --surface: 12 12 14;
-  --sidebar: 8 8 10;
+  --surface: 0 0 0;
+  --sidebar: 0 0 0;
   --text: 243 244 246;
   --muted: 156 163 175;
   --border: 39 39 42;
+  color-scheme: dark;
 }
 
 /* Accent colors — applied via [data-accent] on <html>, independent of light/dark */
