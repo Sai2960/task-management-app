@@ -14,8 +14,22 @@ export default function SettingsPage() {
 
   useEffect(() => {
     const stored = localStorage.getItem('task-app-user');
-    if (stored) setName(JSON.parse(stored).name);
+    if (stored) {
+      const user = JSON.parse(stored);
+      setName(user.name || '');
+      setTitle(user.title || 'Guest');
+    }
   }, []);
+
+  // Persist name/title changes back to localStorage
+  useEffect(() => {
+    const stored = localStorage.getItem('task-app-user');
+    const user = stored ? JSON.parse(stored) : {};
+    localStorage.setItem(
+      'task-app-user',
+      JSON.stringify({ ...user, name, title })
+    );
+  }, [name, title]);
 
   const handleLeave = () => {
     localStorage.removeItem('task-app-token');
