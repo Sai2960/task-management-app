@@ -37,6 +37,15 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* Native <option> popups are rendered by the browser with their own
+   (usually white) background, independent of our theme. Force dark,
+   readable text on options so light-on-white text doesn't disappear
+   in dark mode. */
+select option {
+  color: #111827;
+  background-color: #ffffff;
+}
+
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
